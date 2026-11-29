@@ -3,4 +3,4 @@
 	url = https://github.com/AndrewNolte/slang.git
 [submodule "external/reflect-cpp"]
 	path = external/reflect-cpp
-	url = https://github.com/getml/reflect-cpp.git
+	url = https://github.com/clockblocker/reflect-cpp.git

@@ -314,12 +314,6 @@ else()
   endif()
 endif()
 
-# Suppress warnings in reflect-cpp library
-if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-  target_compile_options(reflectcpp PRIVATE -Wno-missing-field-initializers
-                                            -Wno-unused-parameter -fexceptions)
-endif()
-
 # Generate version header
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/src/util/VersionInfo.cpp.in
                ${CMAKE_CURRENT_BINARY_DIR}/VersionInfo.cpp @ONLY)
@@ -375,8 +369,7 @@ if(SLANG_SERVER_DEBUG)
   target_sources(slang_server_obj_lib PRIVATE src/debug/DocumentScan.cpp
                                               src/debug/WorkspaceScan.cpp)
 endif()
-target_include_directories(slang_server_obj_lib SYSTEM
-                           PRIVATE external/reflect-cpp/include)
+target_link_libraries(slang_server_obj_lib PRIVATE reflectcpp::headers)
 
 target_precompile_headers(slang_server_obj_lib PRIVATE
                           "${PROJECT_SOURCE_DIR}/include/lsp/LspTypes.h")
@@ -415,8 +408,6 @@ set_target_properties(slang_server PROPERTIES OUTPUT_NAME "slang-server")
 # Build the gen_config_schema tool (standalone tool to generate config schema)
 add_executable(gen_config_schema src/gen_config_main.cpp)
 target_include_directories(gen_config_schema PRIVATE include)
-target_include_directories(gen_config_schema SYSTEM
-                           PRIVATE external/reflect-cpp/include)
 target_link_libraries(gen_config_schema PRIVATE reflectcpp)
 
 if(SLANG_SERVER_COVERAGE)
